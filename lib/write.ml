@@ -68,14 +68,9 @@ let rec write_digits s x =
     Buffer.add_char s (dec (abs d))
 
 let write_int ob x =
-  if x > 0 then
-    write_digits ob x
-  else if x < 0 then (
+  if x < 0 then
     Buffer.add_char ob '-';
-    write_digits ob x
-  )
-  else
-    Buffer.add_char ob '0'
+  write_digits ob (abs x)
 
 
 let json_string_of_int i =
